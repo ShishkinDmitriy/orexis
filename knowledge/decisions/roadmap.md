@@ -1,11 +1,11 @@
 ---
 type: Decision
-title: Roadmap — where Agent 0.2.0 goes next, by the issues that carry it
+title: Roadmap — what finishes 0.3.0 and where the agent goes next, by the issues that carry it
 description: >-
   Direction, not a task list: the open chains of issues in the order each unlocks the next, and the
   parked extensions with the record whose seam opens each.
 status: accepted
-timestamp: 2026-10-16T12:00:00Z
+timestamp: 2026-12-03T12:00:00Z
 ---
 
 # Where it stands
@@ -31,28 +31,38 @@ retired whole. What the previous roadmap listed as ahead and is now behind:
   accumulate rates between happenings and see the steps the agent is committed to
   ([committed-step](/domain/execution/committed-step.md), #849), and an imaginarium kept between passes
   with the present identified in it ([the-future-is-a-cone-and-the-present-is-identified-in-it](/decisions/the-future-is-a-cone-and-the-present-is-identified-in-it.md)).
+- **Several agents contend.** Two agents that want one resource ask each other and draw lots for it,
+  with nothing overseeing them (#568, closed); that finished 0.2.0, tagged `v0.2.0` on 2026-11-04
+  ([two-agents-that-want-one-resource-ask-each-other-and-draw-lots-for-it](/decisions/two-agents-that-want-one-resource-ask-each-other-and-draw-lots-for-it.md)).
+- **The agent is one Rust binary.** Every package was moved with its documents unchanged and the Python
+  agent retired whole on 2026-11-09, its last code tagged `v0.2.1`; onboarding, the simulator and the
+  tools that read documents stay Python
+  ([the-agent-moves-to-rust-one-package-at-a-time](/decisions/the-agent-moves-to-rust-one-package-at-a-time.md)).
+- **A runtime of tasks that meet by events.** A package is one task that awaits the events beneath its
+  triggers, nothing assembles the packages or orders two of them, and a scope is searched on a thread
+  of its own (#1119, #1100;
+  [the-agent-is-a-runtime-of-tasks](/decisions/the-agent-is-a-runtime-of-tasks.md),
+  [packages-meet-by-events-policies-and-activities](/decisions/packages-meet-by-events-policies-and-activities.md)).
+- **What the agent did can be asked.** Every [activity](/domain/kernel/activity.md) is kept in the
+  journal in PROV's words and reached from the process's start, every booting walk is held to that,
+  and where a recorder's role names a tracer the activities are shipped to it as spans (#1254).
 
-# When 0.2.0 is finished
+# When 0.3.0 is finished
 
-**0.2.0 is finished when several agents contend: #568 closed, which is #922 and #923 closed on top of
-#919 to #921, and #925, #1015 and #1016 closed beside them.** #925 gates because the re-root dropping
-the cone a reopened plan hangs under is the path the loser of a draw walks (#921), so the release would
-otherwise stand on a plan it forgets; #1015 is that cone dropped again by a pass before the landing,
-at the lane's cadence; and #1016 is a van driven onto an obstacle its radar showed that pass, a
-collision the release says there is none of. A two-agent society then delivers both parcels at a crossing and in a corridor with
-one passing place, with no collision and no deadlock, and the shipped one-agent worlds are unchanged —
-held since #923 by `world/lane/tests/test_lane.py`'s crossing and head-on cases, and with a reveal or a
-commitment lost on the way.
-That merge is tagged `v0.2.0` with release notes in the shape `v0.1.0` has (what the tree is, the
-commit it was cut at), and `pyproject.toml` moves to 0.3.0 in the next change. Everything not
-listed above is 0.3.0.
+**0.3.0 is finished when the agent that runs as tasks on several threads does what the one that ran
+pass by pass did, and says why: #1254 and #1256 closed.** #1254 is the trace itself, every activity
+reached from `orexis:ProcessStarted`, whose last line, the greenhouse's day held to it, landed with
+#1261. #1256 gates because it is the one known place where the release's own change breaks what a
+world exists to prove: two readings believed apart on two threads leave a dry bed with its dose
+planned an hour ahead and never taken. The merge that closes it is tagged `v0.3.0` with release
+notes in the shape `v0.2.0` has, and every crate and `pyproject.toml`, which this change moves to
+0.3.0, move to 0.4.0 in the change after. Everything not listed here is 0.4.0.
 
-Two cuts were weighed and refused. **Tagging now** would date 0.2.0 by the kernel's replacement,
-which finished on 2026-09-26, and leave the release to say nothing the tree did not say a month
-earlier. **Finishing when nothing known is wrong** would gate the release on defects (#937, #942,
-#949, the terrace probe's #939 to #941) that no world's behaviour waits on; they are fixed
-as they are reached and gate nothing. The thesis, self-interested agents sharing a scarce
-resource with no overseer, is what 0.2.0 was built toward, so it is what finishes it.
+The cut refused for 0.2.0 is refused again: **finishing when nothing known is wrong** would gate the
+release on debts no world's behaviour waits on, #1245 and #1246 of refining ahead, #1252's remaining
+writers of a period, #937, #942 and #949; they are fixed as they are reached. And **tagging at the
+Python agent's retirement** was taken already, as `v0.2.1`: that tag says the port ended, and 0.3.0
+says what the agent became once nothing held it to the Python agent's passes.
 
 # Next, in order
 
@@ -60,8 +70,8 @@ resource with no overseer, is what 0.2.0 was built toward, so it is what finishe
    release (see above): a frozen probe is said
    stuck (#462, done; the detectors it listed and did not build are seams in
    [stuck](/domain/sensing/stuck.md)), and a world runs end to end from nothing on demand (#47, done).
-2. **Planning in time, its second half** — #596, an action with a duration, down to its two unticked
-   lines, a landing straddling a boundary and ranking by lateness. A plan as a partial order and a
+2. **Planning in time, its second half** — #596, an action with a duration, is done; what refining
+   ahead left is #1245 and #1246. A plan as a partial order and a
    want over several scopes are seams, not issues, until a world pushes on them
    ([a-landing-is-a-band-and-a-world-holds-over-a-period](/decisions/a-landing-is-a-band-and-a-world-holds-over-a-period.md),
    [a-scope-is-a-predicate-on-a-key](/decisions/a-scope-is-a-predicate-on-a-key.md)); the rest of
@@ -78,7 +88,7 @@ resource with no overseer, is what 0.2.0 was built toward, so it is what finishe
    impossibility (#902), reconsideration on a coupled arrival under
    [commitment](/domain/execution/commitment.md) (#905), and "one van at a time" as world state
    (`world/driver/`, #903); the executor-held resource was built and refused; and #916, every
-   head's precondition asked as it is taken rather than once a pass. Next is two minds, #568: nobody
+   head's precondition asked as it is taken rather than once a pass. Two minds are done too, #568: nobody
    owns a cell and nothing oversees the vans, so they sense each other in range, ask each other what
    their constraint reads, answered only under a constraint both hold, and draw lots on a conflict
    ([two-minds-meet-by-saying-their-routes-and-drawing-lots-on-a-conflict](/decisions/two-minds-meet-by-saying-their-routes-and-drawing-lots-on-a-conflict.md);
