@@ -951,3 +951,32 @@ async fn a_plan_that_fails_as_it_is_taken_is_not_planned_again_until_something_n
     );
     g.running.stop().await;
 }
+
+/// TWO READINGS OF ONE INSTANT TAKEN IN APART, the probe's delivered as the thermometer's is said perceived, so a
+/// planning may begin between the two revisions and mint the soil's want for the crossing it foresees an hour on:
+/// believed dry since, the bed is dosed at the present all the same, the present outranking the instant (#1256).
+/// IT KEEPS A JOURNAL as the other test on two threads does: handed none, a grower that plays a recorder did not
+/// finish booting one run in ten on two threads.
+#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+async fn a_bed_believed_dry_after_its_want_was_minted_ahead_is_dosed_at_the_present() {
+    let store = store();
+    let g = grower_journaled(&store).await;
+    common::settled(&g.running).await;
+    let (inbox, broker) = (g.inbox.clone(), g.broker.clone());
+    let (late, told) = (inbox.clone(), Arc::new(Mutex::new(false)));
+    g.running.handed.events.watch().connect(move |event, _| {
+        if event.kind() == Some("http://example.org/orexis/sensing#Perceived") {
+            let mut told = told.lock().unwrap();
+            if !*told {
+                *told = true;
+                reading(&late, r#"{"moisture": 0.2}"#, noon());
+            }
+        }
+    });
+    reading(&inbox, r#"{"temperature": 12.0}"#, noon());
+    common::settled(&g.running).await;
+    let mut topics = broker.topics();
+    topics.sort();
+    assert_eq!(topics, ["actuators/heater/command", "actuators/pump/command"]);
+    g.traced();
+}

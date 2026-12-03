@@ -63,7 +63,7 @@ pub fn withdraw(
 }
 
 /// Drop what a search wrote about one want: every weighing for it and its plan, with the graphs its steps predict in.
-fn forget_search(store: &Store, uri: &str) -> Result<(), Error> {
+pub(crate) fn forget_search(store: &Store, uri: &str) -> Result<(), Error> {
     const WEIGHINGS_U: &str = "PREFIX orexis: <http://example.org/orexis#>
     PREFIX planning: <http://example.org/orexis/planning#>
     DELETE { GRAPH $cone { ?x ?p ?o . ?v ?vp ?vo } }
