@@ -1,6 +1,6 @@
 ---
 type: Decision
-title: Roadmap — what finishes 0.3.0 and where the agent goes next, by the issues that carry it
+title: Roadmap — what finished 0.3.0 and where the agent goes next, by the issues that carry it
 description: >-
   Direction, not a task list: the open chains of issues in the order each unlocks the next, and the
   parked extensions with the record whose seam opens each.
@@ -47,22 +47,24 @@ retired whole. What the previous roadmap listed as ahead and is now behind:
   journal in PROV's words and reached from the process's start, every booting walk is held to that,
   and where a recorder's role names a tracer the activities are shipped to it as spans (#1254).
 
-# When 0.3.0 is finished
+# What finished 0.3.0
 
-**0.3.0 is finished when the agent that runs as tasks on several threads does what the one that ran
-pass by pass did, and says why: #1254 and #1256 closed.** #1254 is the trace itself, every activity
+**0.3.0 was finished when the agent that runs as tasks on several threads did what the one that ran
+pass by pass did, and said why: #1254 and #1256 closed.** #1254 is the trace itself, every activity
 reached from `orexis:ProcessStarted`, whose last line, the greenhouse's day held to it, landed with
-#1261. #1256 gates because it is the one known place where the release's own change breaks what a
-world exists to prove: two readings believed apart on two threads leave a dry bed with its dose
-planned an hour ahead and never taken. The merge that closes it is tagged `v0.3.0` with release
-notes in the shape `v0.2.0` has, and every crate and `pyproject.toml`, which this change moves to
-0.3.0, move to 0.4.0 in the change after. Everything not listed here is 0.4.0.
+#1261. #1256 gated because it was the one known place where the release's own change broke what a
+world exists to prove: two readings believed apart on two threads left a dry bed with its dose
+planned an hour ahead and never taken. The merge that closed it, of #1264, is tagged `v0.3.0`
+(2026-12-04), and every crate and `pyproject.toml` say 0.4.0 since.
 
-The cut refused for 0.2.0 is refused again: **finishing when nothing known is wrong** would gate the
-release on debts no world's behaviour waits on, #1245 and #1246 of refining ahead, #1252's remaining
-writers of a period, #937, #942 and #949; they are fixed as they are reached. And **tagging at the
-Python agent's retirement** was taken already, as `v0.2.1`: that tag says the port ended, and 0.3.0
-says what the agent became once nothing held it to the Python agent's passes.
+The cut refused for 0.2.0 was refused again: **finishing when nothing known is wrong** would have
+gated the release on debts no world's behaviour waits on, #1245 and #1246 of refining ahead, #1252's
+remaining writers of a period, #937, #942 and #949; they are fixed as they are reached. And **tagging
+at the Python agent's retirement** was taken already, as `v0.2.1`: that tag says the port ended, and
+0.3.0 says what the agent became once nothing held it to the Python agent's passes.
+
+**What finishes 0.4.0 is not cut yet.** Until it is, the order below is the direction and no issue
+gates a release.
 
 # Next, in order
 

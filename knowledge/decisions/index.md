@@ -238,4 +238,4 @@ Each of these is a gate that went green while something was broken. The record s
 
 # Direction
 
-* [roadmap](/decisions/roadmap.md) - What finishes 0.3.0, the open issue chains in order, and the parked extensions with the seam each needs.
+* [roadmap](/decisions/roadmap.md) - What finished 0.3.0, the open issue chains in order, and the parked extensions with the seam each needs.

@@ -1071,7 +1071,7 @@ checksum = "d05e27ee213611ffe7d6348b942e8f942b37114c00cc03cec254295a4a17852e"
 
 [[package]]
 name = "orexis"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "inventory",
  "log",
@@ -1088,7 +1088,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-actuation"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "inventory",
  "log",
@@ -1102,7 +1102,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-agent"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "inventory",
  "log",
@@ -1136,7 +1136,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-belief"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "inventory",
  "log",
@@ -1150,7 +1150,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-coordination"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "getrandom 0.3.4",
  "inventory",
@@ -1166,7 +1166,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-execution"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "getrandom 0.3.4",
  "inventory",
@@ -1181,7 +1181,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-journal"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "inventory",
  "log",
@@ -1194,7 +1194,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-journal-otlp"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "inventory",
  "log",
@@ -1209,7 +1209,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-journal-oxigraph"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "inventory",
  "log",
@@ -1222,7 +1222,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-llm"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "log",
  "orexis",
@@ -1233,7 +1233,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-metrics"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "inventory",
  "log",
@@ -1244,7 +1244,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-planning"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "getrandom 0.3.4",
  "inventory",
@@ -1262,7 +1262,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-prediction"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "inventory",
  "log",
@@ -1276,7 +1276,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-sensing"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "inventory",
  "log",
@@ -1291,7 +1291,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-sensing-influxdb"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "inventory",
  "log",
@@ -1303,7 +1303,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-speech"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "inventory",
  "log",
@@ -1316,7 +1316,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-translation"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "inventory",
  "log",
@@ -1339,7 +1339,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-transport"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "orexis",
  "oxsdatatypes",
@@ -1348,7 +1348,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-transport-email"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "async-imap",
  "futures-util",
@@ -1368,7 +1368,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-transport-http"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "inventory",
  "log",
@@ -1382,7 +1382,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-transport-mqtt"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "inventory",
  "log",
@@ -1397,7 +1397,7 @@ dependencies = [
 
 [[package]]
 name = "orexis-transport-telegram"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "inventory",
  "log",
