@@ -2,7 +2,7 @@
 # transport member that reaches it, in SOSA's words for acting.
 [package]
 name = "orexis-actuation"
-version = "0.3.0"
+version = "0.4.0"
 edition.workspace = true
 license.workspace = true
 

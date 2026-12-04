@@ -2,7 +2,7 @@
 # removed from its beliefs once the store took them. The half of the pair that keeps house; orexis-sensing observes.
 [package]
 name = "orexis-sensing-influxdb"
-version = "0.3.0"
+version = "0.4.0"
 edition.workspace = true
 license.workspace = true
 
