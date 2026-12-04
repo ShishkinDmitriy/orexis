@@ -212,7 +212,9 @@ lives. The file was 18,000 words once, and every coding session paid for all of 
 - **Deciding a thing is finished and clearing it away are two acts** — `forget_wants` is garbage
   collection over whatever is `Done`, on the pass.
 - **What was foreseen may arrive early, and the present outranks the instant** — a cluster unmet
-  now whose want still names an instant is re-minted at none, same name.
+  now whose want still stands over a stretch ahead is minted again from the present, same name, unless a
+  plan for it is walked, which stands as placed; the binary's derivation left it where it stood, and a bed
+  believed dry between two plannings on two threads was dosed an hour on (#1256).
 - **A cluster a standing want is already about is that want's** — a coupled want's instances come
   met one at a time, and the one still astray minted alone was a second plan down the same cells,
   seen the day a walk first spanned passes (#901).

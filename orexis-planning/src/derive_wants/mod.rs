@@ -182,8 +182,17 @@ fn derive_under(
                 .filter_map(|w| w.until)
                 .reduce(|a, b| if b > a { b } else { a })
         };
+        //  WHAT WAS FORESEEN MAY ARRIVE EARLY, AND THE PRESENT OUTRANKS THE INSTANT: a want standing over a stretch
+        //  still ahead, whose cluster reads unmet now, is minted again from the present under its name, unless a plan
+        //  for it is walked, which stands as it was placed. Left where it stood, a bed believed dry after its want
+        //  was minted for a foreseen crossing was dosed an hour on (#1256).
+        let early = standing.contains(&child)
+            && !reopen.contains(&child)
+            && !walking.contains_key(&child)
+            && at <= now
+            && begins(store, &child)?.is_some_and(|begins| begins > now);
         //  A WANT ALREADY STANDING FOR THIS CLUSTER IS LEFT ALONE, unless a belief arriving reopened it.
-        if standing.contains(&child) && !reopen.contains(&child) {
+        if standing.contains(&child) && !reopen.contains(&child) && !early {
             continue;
         }
         //  AND SO IS A WANT ALREADY ABOUT EVERY INSTANCE OF IT, unless reopened.
@@ -198,7 +207,12 @@ fn derive_under(
             log::debug!("{child} is still pursued by {covering}, which is about every instance of it");
             continue;
         }
-        let (reopened, why) = if standing.contains(&child) {
+        let (reopened, why) = if early {
+            unhome(store, &child)?;
+            crate::withdraw::forget_search(store, &child)?;
+            log::info!("{child} was foreseen and reads unmet now: it is minted again from the present");
+            (Vec::new(), "")
+        } else if standing.contains(&child) {
             unhome(store, &child)?;
             (vec![child.clone()], "the Planner reopened its untaken steps")
         } else if let Some(covering) = covering {
@@ -229,6 +243,26 @@ fn derive_under(
         }
     }
     Ok(minted)
+}
+
+/// Where the stretch a derived want was minted over begins, the earliest where several graphs hold it.
+fn begins(store: &Store, want: &str) -> Result<Option<DateTime>, Error> {
+    /// WHERE EACH GRAPH OF WANTS THE DERIVATION WROTE THAT HOLDS THIS ONE BEGINS.
+    const BEGINS_Q: &str = "PREFIX dcterms: <http://purl.org/dc/terms/>
+    PREFIX orexis: <http://example.org/orexis#>
+    PREFIX planning: <http://example.org/orexis/planning#>
+    SELECT ?start WHERE {
+      GRAPH ?m_g { ?g a planning:WantGraph ; orexis:arrivedBy orexis:Derived ; dcterms:temporal/orexis:start ?start }
+      GRAPH ?g { $want a planning:Want } }";
+    let mut out: Option<DateTime> = None;
+    for r in store.rows(&bind(BEGINS_Q, &[("want", Value::iri(want))])?, &[])? {
+        if let Some(start) = r.get("start").map(crate::world_at::lexical).transpose()?
+            && out.is_none_or(|o| start < o)
+        {
+            out = Some(start);
+        }
+    }
+    Ok(out)
 }
 
 /// Take `want` out of the graph of the stretch it was minted over: the graph goes where it held this want alone.
